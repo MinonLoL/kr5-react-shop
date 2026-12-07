@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Ход конём — интернет-магазин настольных игр
+   Адаптивные стили (responsive.css)
+   Подход: Mobile First.
+   Брейкпоинты: 360, 430, 768, 1024, 1440 px.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Базовые правила и защита от переполнения
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. Контейнеры и секции
+   ========================================================================== */
+
+.container,
+.main,
+main,
+.section,
+.site-header__inner,
+.breadcrumbs,
+.aside-info,
+.product-table--compare {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+main {
+  padding-inline: 0;
+  padding-block: var(--space-md);
+}
+
+.section {
+  padding-block: clamp(24px, 4vw, 56px);
+}
+
+/* ==========================================================================
+   3. Навигация и шапка (Mobile First)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: rgba(12, 9, 7, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.site-nav {
+  width: 100%;
+  order: 3;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 0 4px;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav__item {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  width: auto;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 7px 11px;
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .site-header {
+    padding: 14px var(--space-lg);
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .site-nav {
+    width: auto;
+    order: 2;
+  }
+
+  .site-nav__list {
+    overflow-x: visible;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .site-nav__link {
+    padding: 8px 18px;
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================================
+   4. Hero-блок (Mobile First)
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  gap: var(--space-lg, 24px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 12px);
+}
+
+.hero__title,
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 6.5vw, 72px);
+  line-height: 0.98;
+  margin: 0 0 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.hero__subtitle {
+  font-size: clamp(16px, 2vw, 19px);
+  color: #d1c5b4;
+  line-height: 1.45;
+  margin: 0 0 20px;
+  max-width: 440px;
+}
+
+.hero .button {
+  align-self: flex-start;
+  min-height: 48px;
+}
+
+@media (max-width: 480px) {
+  .hero .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.hero__picture {
+  display: block;
+  width: 100%;
+}
+
+.hero__image {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(245, 158, 11, 0.14);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+  }
+}
+
+/* ==========================================================================
+   5. Сетка карточек товаров
+   ========================================================================== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md, 16px);
+}
+
+.product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+.product-card__button {
+  margin-top: auto;
+  min-height: 44px;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg, 24px);
+  }
+}
+
+/* ==========================================================================
+   6. Изображения карточек товаров (Responsive Images)
+   ========================================================================== */
+
+.product-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================================
+   7. Страница каталога и боковой фильтр
+   ========================================================================== */
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-lg, 24px);
+}
+
+.catalog-filters {
+  order: -1;
+  grid-area: filters;
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+.catalog-filters__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.catalog-filters__actions .button {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 560px) {
+  .catalog-filters__actions {
+    flex-direction: row;
+  }
+  .catalog-filters__actions .button {
+    width: auto;
+    flex: 1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .catalog-filters__title {
+    display: none;
+  }
+
+  .catalog-filters__form.is-collapsed {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: calc(var(--header-height, 80px) + var(--space-md));
+    order: initial;
+    max-height: calc(100vh - var(--header-height, 80px) - var(--space-xl));
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   8. Страница товара (product.html)
+   ========================================================================== */
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.product__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.product__buy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.product__quantity-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.product__buy .button {
+  min-height: 44px;
+}
+
+.stepper {
+  width: fit-content;
+}
+
+.product-info-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs) var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .product__buy {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .product__quantity-wrapper {
+    width: auto;
+  }
+
+  .product-info-list {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .product {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Отзывы */
+.reviews__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .reviews__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   9. Адаптивная форма заявки (order.html и модальное окно)
+   ========================================================================== */
+
+.order-form {
+  display: grid;
+  gap: var(--space-md, 16px);
+  width: 100%;
+}
+
+.order-form__group,
+.order-form__field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs, 6px);
+  margin-bottom: 0;
+}
+
+.order-form__label {
+  font-weight: 700;
+  font-size: 14px;
+  color: #f5ede2;
+}
+
+.order-form__input,
+.order-form__textarea,
+.order-form__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  font: inherit;
+  border: 1.5px solid rgba(229, 169, 60, 0.35);
+  border-radius: var(--radius-sm);
+  background-color: #201710;
+  color: #ffffff;
+}
+
+.order-form__input::placeholder,
+.order-form__textarea::placeholder {
+  color: #a39482;
+  opacity: 1;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.order-form__field--checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.order-form__field--checkbox label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.order-form__input--checkbox {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  accent-color: var(--color-primary);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.order-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.order-form__actions .button {
+  width: 100%;
+  min-height: 44px;
+}
+
+@media (min-width: 768px) {
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form--page {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+  }
+
+  .order-form__group--wide,
+  .order-form__field--wide,
+  .order-form__field--checkbox,
+  .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .order-form__actions .button {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* Модальное окно */
+.order-dialog {
+  width: min(100% - 32px, 580px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1.5px solid rgba(245, 158, 11, 0.4);
+  border-radius: var(--radius-lg);
+  background-color: #17110a;
+  color: #fdfbf7;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 158, 11, 0.15);
+}
+
+.order-dialog::backdrop {
+  background: rgba(10, 7, 5, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   10. Адаптивные таблицы (table-wrapper)
+   ========================================================================== */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: var(--space-md);
+  border: 1px solid rgba(229, 169, 60, 0.25);
+  border-radius: var(--radius-md);
+  background-color: #16100a;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td,
+.product-table__cell {
+  padding: 12px 16px;
+  border: 1px solid rgba(229, 169, 60, 0.15);
+  text-align: left;
+}
+
+/* ==========================================================================
+   11. Фиксированная кнопка «Наверх»
+   ========================================================================== */
+
+.to-top,
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 10px 18px;
+  color: #fdfbf7;
+  background: rgba(23, 17, 11, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: var(--radius-full);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 20px rgba(245, 158, 11, 0.25);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.to-top--visible,
+.back-to-top--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.to-top__icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+  filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.5));
+  transition: transform var(--transition-smooth), color var(--transition), filter var(--transition);
+}
+
+.to-top:hover {
+  color: #120d06;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #fbbf24;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 32px rgba(245, 158, 11, 0.7);
+}
+
+.to-top:hover .to-top__icon {
+  color: #120d06;
+  filter: none;
+  transform: translateY(-3px);
+}
+
+.to-top:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+@media (max-width: 1379px) {
+  .to-top,
+  .back-to-top {
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    min-width: 48px;
+    min-height: 48px;
+    padding: 12px;
+    border-radius: 50%;
+  }
+
+  .to-top__text {
+    display: none;
+  }
+
+  .to-top__icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (min-width: 1380px) {
+  .to-top,
+  .back-to-top {
+    right: 28px;
+    bottom: 28px;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+}
+
+
+/* ==========================================================================
+   12. Адаптивность коммерческих блоков интернет-магазина
+   ========================================================================== */
+
+/* Верхняя полоса анонсов */
+.top-announcement__inner {
+  font-size: clamp(11px, 2vw, 13px);
+  text-align: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .top-announcement__inner {
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* Верхний ряд шапки на мобильных */
+.site-header__top-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.site-header__search {
+  width: 100%;
+  max-width: 100%;
+}
+
+.site-header__actions {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .site-header__top-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .site-header__search {
+    width: auto;
+    flex: 1 1 260px;
+  }
+
+  .site-header__actions {
+    width: auto;
+  }
+}
+
+/* Сетки преимуществ и футера на мобильных устройствах */
+.trust-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .trust-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.site-footer__grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  }
+}
+
+/* ==========================================================================
+   12. Адаптивность новых компонентов
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .profile-dialog__user-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .profile-dialog__avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .delivery-calc__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .delivery-calc__addon-label {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
