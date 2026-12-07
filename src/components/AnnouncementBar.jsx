@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export function AnnouncementBar() {
   return (
@@ -8,9 +9,9 @@ export function AnnouncementBar() {
         <span className="top-announcement__promo">
           Скидка 10% на первый заказ по промокоду <strong>KNIGHT2026</strong>
         </span>
-        <a className="top-announcement__phone" href="tel:+74957774520">
+        <Link className="top-announcement__phone" to="/contacts">
           +7 (495) 777-45-20
-        </a>
+        </Link>
       </div>
     </aside>
   );

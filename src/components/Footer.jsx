@@ -18,8 +18,8 @@ export function Footer() {
             <p className="site-footer__info">
               📍 г. Москва, ул. Большая Новодмитровская, 36, стр. 2<br />
               🕒 Ежедневно с 10:00 до 22:00<br />
-              📞 <a href="tel:+74957774520">+7 (495) 777-45-20</a><br />
-              ✉️ <a href="mailto:info@hod-konem.ru">info@hod-konem.ru</a>
+              📞 <Link to="/contacts">+7 (495) 777-45-20</Link><br />
+              ✉️ <Link to="/contacts">info@hod-konem.ru</Link>
             </p>
           </div>
 
