@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
 import { CartIcon, ChessKnightIcon, HeartIcon, SearchIcon, UserIcon } from './Icons';
@@ -8,6 +8,25 @@ export function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartCount, wishlistCount, openProfile, showToast } = useShop();
+
+  const prevCartRef = useRef(cartCount);
+  const prevWishlistRef = useRef(wishlistCount);
+  const [cartPopTick, setCartPopTick] = useState(0);
+  const [wishlistPopTick, setWishlistPopTick] = useState(0);
+
+  useEffect(() => {
+    if (cartCount > prevCartRef.current) {
+      setCartPopTick((t) => t + 1);
+    }
+    prevCartRef.current = cartCount;
+  }, [cartCount]);
+
+  useEffect(() => {
+    if (wishlistCount > prevWishlistRef.current) {
+      setWishlistPopTick((t) => t + 1);
+    }
+    prevWishlistRef.current = wishlistCount;
+  }, [wishlistCount]);
 
   useEffect(() => {
     function syncHeaderHeight() {
@@ -105,7 +124,12 @@ export function Header() {
           >
             <HeartIcon />
             {wishlistCount > 0 && (
-              <span className="header-wishlist-badge">{wishlistCount}</span>
+              <span
+                key={`wl-${wishlistPopTick}`}
+                className={`header-wishlist-badge${wishlistPopTick > 0 ? ' header-badge-pop' : ''}`}
+              >
+                {wishlistCount}
+              </span>
             )}
           </button>
           <button
@@ -125,7 +149,11 @@ export function Header() {
           >
             <CartIcon />
             {cartCount > 0 && (
-              <span className="header-cart-badge" aria-hidden="true">
+              <span
+                key={`cart-${cartPopTick}`}
+                className={`header-cart-badge${cartPopTick > 0 ? ' header-badge-pop' : ''}`}
+                aria-hidden="true"
+              >
                 {cartCount}
               </span>
             )}

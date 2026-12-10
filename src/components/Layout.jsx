@@ -143,7 +143,11 @@ export function Layout({ children }) {
       />
       <AnnouncementBar />
       <Header />
-      <main id="main-content">{children}</main>
+      <main id="main-content">
+        <div className="page-transition" key={pathname}>
+          {children}
+        </div>
+      </main>
       <Footer />
 
       <a
