@@ -39,9 +39,9 @@ export function Footer() {
             <h3 className="site-footer__title">Покупателям</h3>
             <ul className="site-footer__links">
               <li><Link to="/catalog">Каталог товаров</Link></li>
+              <li><Link to="/about">О магазине и клубе</Link></li>
               <li><Link to="/order">Оформление заявки</Link></li>
               <li><Link to="/contacts">Контакты и шоурум</Link></li>
-              <li><Link to="/contacts">Схема проезда на карте</Link></li>
             </ul>
           </div>
 
@@ -93,7 +93,7 @@ export function Footer() {
         </div>
 
         <div className="site-footer__bottom">
-          <p>&copy; 2026 Ход конём. Все права защищены. Цены на сайте носят информационный характер и не являются публичной офертой.</p>
+          <p>&copy; 2026 Ход конём. Все права защищены.</p>
         </div>
       </div>
     </footer>

@@ -75,10 +75,10 @@ export function Header() {
             </li>
             <li className="site-nav__item">
               <NavLink
-                to="/order"
+                to="/about"
                 className={({ isActive }) => `site-nav__link${isActive ? ' site-nav__link--active' : ''}`}
               >
-                Заявка
+                О нас
               </NavLink>
             </li>
             <li className="site-nav__item">
@@ -120,8 +120,8 @@ export function Header() {
           <Link
             className="header-action-icon header-action-icon--cart"
             to="/order"
-            aria-label={`Корзина: ${cartCount} шт.`}
-            title="Корзина"
+            aria-label={`Корзина и заявка: ${cartCount} шт.`}
+            title="Корзина — перейти к заявке"
           >
             <CartIcon />
             {cartCount > 0 && (
