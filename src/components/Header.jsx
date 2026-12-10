@@ -7,7 +7,7 @@ export function Header() {
   const headerRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const { cartCount, wishlistCount, openProfile, showToast } = useShop();
+  const { cartCount, wishlistCount, openProfile, openSearch, showToast } = useShop();
 
   const prevCartRef = useRef(cartCount);
   const prevWishlistRef = useRef(wishlistCount);
@@ -112,9 +112,15 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <Link className="header-action-icon" to="/catalog" aria-label="Поиск по каталогу" title="Поиск">
+          <button
+            className="header-action-icon"
+            type="button"
+            aria-label="Поиск по всему сайту"
+            title="Поиск по сайту"
+            onClick={openSearch}
+          >
             <SearchIcon />
-          </Link>
+          </button>
           <button
             className="header-action-icon header-action-icon--wishlist"
             type="button"

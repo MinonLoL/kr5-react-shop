@@ -9,6 +9,7 @@ import { Header } from './Header';
 import { ArrowUpIcon } from './Icons';
 import { ProfileModal } from './ProfileModal';
 import { QuickViewModal } from './QuickViewModal';
+import { SearchModal } from './SearchModal';
 
 export function Layout({ children }) {
   const { pathname } = useLocation();
@@ -167,6 +168,7 @@ export function Layout({ children }) {
       <CompareBar />
       <CompareModal />
       <QuickViewModal />
+      <SearchModal />
       <ProfileModal />
 
       <div

@@ -36,6 +36,7 @@ export function ShopProvider({ children }) {
   });
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [quickViewId, setQuickViewId] = useState(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [toast, setToast] = useState({ message: '', visible: false });
   const toastTimerRef = useRef(null);
@@ -223,6 +224,9 @@ export function ShopProvider({ children }) {
       quickViewId,
       openQuickView,
       closeQuickView,
+      isSearchOpen,
+      openSearch: () => setIsSearchOpen(true),
+      closeSearch: () => setIsSearchOpen(false),
       isProfileOpen,
       openProfile: () => setIsProfileOpen(true),
       closeProfile: () => setIsProfileOpen(false),
@@ -250,6 +254,7 @@ export function ShopProvider({ children }) {
       quickViewId,
       openQuickView,
       closeQuickView,
+      isSearchOpen,
       isProfileOpen,
       toast,
       showToast,
