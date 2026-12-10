@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
 import { AnnouncementBar } from './AnnouncementBar';
+import { CompareBar } from './CompareBar';
+import { CompareModal } from './CompareModal';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ArrowUpIcon } from './Icons';
 import { ProfileModal } from './ProfileModal';
+import { QuickViewModal } from './QuickViewModal';
 
 export function Layout({ children }) {
   const { pathname } = useLocation();
@@ -161,6 +164,9 @@ export function Layout({ children }) {
         <span className="to-top__text">Наверх</span>
       </a>
 
+      <CompareBar />
+      <CompareModal />
+      <QuickViewModal />
       <ProfileModal />
 
       <div

@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useShop } from '../context/ShopContext';
-import { AgeIcon, HeartIcon, PlayersIcon, TimeIcon } from './Icons';
+import { AgeIcon, EyeIcon, HeartIcon, PlayersIcon, ScaleIcon, TimeIcon } from './Icons';
 
 export function ProductCard({ product, descriptionOverride, isDicePicked = false, cardRef }) {
-  const { addToCart, isInWishlist, toggleWishlist } = useShop();
+  const {
+    addToCart,
+    isInWishlist,
+    toggleWishlist,
+    isInCompare,
+    toggleCompare,
+    openQuickView
+  } = useShop();
   const [addedFlash, setAddedFlash] = useState(false);
   const timerRef = useRef(null);
 
@@ -15,6 +22,7 @@ export function ProductCard({ product, descriptionOverride, isDicePicked = false
   }, []);
 
   const fav = isInWishlist(product.id);
+  const compared = isInCompare(product.id);
   const badgeClass =
     product.badge?.type === 'new'
       ? 'product-card__badge product-card__badge--new'
@@ -51,6 +59,17 @@ export function ProductCard({ product, descriptionOverride, isDicePicked = false
         onClick={() => toggleWishlist(product.id, product.title)}
       >
         <HeartIcon size={18} />
+      </button>
+
+      <button
+        className={`product-card__compare${compared ? ' product-card__compare--active' : ''}`}
+        type="button"
+        aria-label={compared ? 'Убрать из сравнения' : 'Добавить к сравнению'}
+        aria-pressed={compared}
+        title={compared ? 'Убрать из сравнения' : 'Сравнить игру'}
+        onClick={() => toggleCompare(product.id, product.title)}
+      >
+        <ScaleIcon size={17} />
       </button>
 
       <Link
@@ -106,6 +125,15 @@ export function ProductCard({ product, descriptionOverride, isDicePicked = false
           onClick={handleAddCart}
         >
           {addedFlash ? 'В корзине ✓' : 'В корзину'}
+        </button>
+        <button
+          className="button button--secondary product-card__quick-btn"
+          type="button"
+          aria-label={`Быстрый просмотр: ${product.title}`}
+          title="Быстрый просмотр"
+          onClick={() => openQuickView(product.id)}
+        >
+          <EyeIcon size={18} />
         </button>
         <Link className="button button--secondary product-card__details-link" to={`/product/${product.id}`}>
           Подробнее

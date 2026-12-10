@@ -6,6 +6,8 @@ const ShopContext = createContext(null);
 const CART_KEY = 'hk_cart';
 const WISHLIST_KEY = 'hk_wishlist';
 const LAST_ORDER_KEY = 'hk_last_order';
+const COMPARE_KEY = 'hk_compare';
+const MAX_COMPARE_ITEMS = 3;
 
 function readStorage(key, fallback) {
   try {
@@ -28,6 +30,12 @@ export function ShopProvider({ children }) {
   });
 
   const [lastOrder, setLastOrder] = useState(() => readStorage(LAST_ORDER_KEY, null));
+  const [compareIds, setCompareIds] = useState(() => {
+    const stored = readStorage(COMPARE_KEY, []);
+    return Array.isArray(stored) ? stored.slice(0, MAX_COMPARE_ITEMS) : [];
+  });
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
+  const [quickViewId, setQuickViewId] = useState(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [toast, setToast] = useState({ message: '', visible: false });
   const toastTimerRef = useRef(null);
@@ -56,6 +64,14 @@ export function ShopProvider({ children }) {
       // Игнорируем
     }
   }, [lastOrder]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(COMPARE_KEY, JSON.stringify(compareIds));
+    } catch {
+      // Игнорируем
+    }
+  }, [compareIds]);
 
   useEffect(() => {
     return () => {
@@ -143,6 +159,46 @@ export function ShopProvider({ children }) {
     return Number(product.price || 0) + (item.bundle === 'extended' ? Number(product.extendedAdd || 0) : 0);
   }, []);
 
+  const isInCompare = useCallback((productId) => compareIds.includes(productId), [compareIds]);
+
+  const toggleCompare = useCallback(
+    (productId, customName) => {
+      const product = PRODUCTS_MAP[productId];
+      const title = customName || product?.title || 'Настольная игра';
+      if (compareIds.includes(productId)) {
+        setCompareIds((prev) => prev.filter((id) => id !== productId));
+        showToast(`«${title}» убрана из сравнения`);
+        return;
+      }
+      if (compareIds.length >= MAX_COMPARE_ITEMS) {
+        showToast(`Можно сравнивать не более ${MAX_COMPARE_ITEMS} игр одновременно`);
+        return;
+      }
+      setCompareIds((prev) => (prev.includes(productId) || prev.length >= MAX_COMPARE_ITEMS ? prev : [...prev, productId]));
+      showToast(`«${title}» добавлена к сравнению`);
+    },
+    [compareIds, showToast]
+  );
+
+  const removeFromCompare = useCallback((productId) => {
+    setCompareIds((prev) => prev.filter((id) => id !== productId));
+  }, []);
+
+  const clearCompare = useCallback(() => {
+    setCompareIds([]);
+    setIsCompareOpen(false);
+  }, []);
+
+  const openQuickView = useCallback((productId) => {
+    if (PRODUCTS_MAP[productId]) {
+      setQuickViewId(productId);
+    }
+  }, []);
+
+  const closeQuickView = useCallback(() => {
+    setQuickViewId(null);
+  }, []);
+
   const cartCount = useMemo(
     () => cart.reduce((sum, it) => sum + Number(it.qty || 1), 0),
     [cart]
@@ -156,6 +212,17 @@ export function ShopProvider({ children }) {
       wishlistCount: wishlist.length,
       lastOrder,
       setLastOrder,
+      compareIds,
+      isCompareOpen,
+      openCompare: () => setIsCompareOpen(true),
+      closeCompare: () => setIsCompareOpen(false),
+      toggleCompare,
+      removeFromCompare,
+      clearCompare,
+      isInCompare,
+      quickViewId,
+      openQuickView,
+      closeQuickView,
       isProfileOpen,
       openProfile: () => setIsProfileOpen(true),
       closeProfile: () => setIsProfileOpen(false),
@@ -174,6 +241,15 @@ export function ShopProvider({ children }) {
       cartCount,
       wishlist,
       lastOrder,
+      compareIds,
+      isCompareOpen,
+      toggleCompare,
+      removeFromCompare,
+      clearCompare,
+      isInCompare,
+      quickViewId,
+      openQuickView,
+      closeQuickView,
       isProfileOpen,
       toast,
       showToast,
